@@ -22,6 +22,16 @@ export function messageFragment(message: Message, renderDir: (dir: DirectoryEntr
   addFragmentToContainer(container, ".msg-recip-to", toRecip, false);
   addFragmentToContainer(container, ".msg-recip-cc", ccRecip, false);
 
+  container.querySelector(".msg-pdf-btn")?.addEventListener("click", () => {
+    const title = document.title;
+    document.title = message.content.subject?.trim() || "Message";
+    try {
+      window.print();
+    } finally {
+      document.title = title;
+    }
+  });
+
   container.querySelector(".msg-close-btn")?.addEventListener("click", (e) => {
     const $btn = e.currentTarget as HTMLElement;
     const $msg = $btn.closest(".msg")!;

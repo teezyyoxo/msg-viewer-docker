@@ -6,11 +6,11 @@ import template from "./index.html" with { type: "text" };
 export function attachmentsFragment(message: Message): DocumentFragment {
   const attachments = message.attachments
     .filter(attachment => attachment.content)
-    .map(attachment => {
+    .map((attachment, index) => {
       const blob = new Blob([attachment.content], { type: 'application/octet-stream' });
     
       const model: AttachmentViewModel = { 
-        name: attachment.displayName, 
+        name: attachment.displayName || attachment.fileName || `Attachment ${index + 1}`,
         size: bytesWithUnits(attachment.content.byteLength).toString(), 
         url: URL.createObjectURL(blob) 
       };

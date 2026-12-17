@@ -48,3 +48,35 @@
   flex-wrap: wrap;
   gap: 7px;
 }
+.msg-header > .flex-b { gap: 10px; flex-wrap: wrap; }
+.msg-header h2 { flex: 1 1 12rem; overflow-wrap: anywhere; }
+.msg-pdf-btn { padding: 9px 14px; font-size: 15px; font-weight: bold; }
+.msg-pdf-btn:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+
+@page { margin: 16mm; }
+@media print {
+  #info, .msg-pdf-btn, .msg-close-btn, #msg svg,
+  #msg .hidden, .msg-attach-section:has(.msg-attachs:empty) { display: none !important; }
+  html, body, #root, #msg, #msg .msg, #msg .msg-header, #msg .flex-b,
+  #msg .msg-content, #msg .msg-attachs, #msg .btn, #msg .flex-col {
+    display: block;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    background: white;
+    box-shadow: none;
+    font: 11pt/1.45 Arial, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  #msg, #msg * { color: #172333; }
+  #msg h2 { font-size: 17pt; line-height: 1.2; }
+  #msg .msg-divider { margin: 8pt 0; border-color: #8994a2; }
+  #msg .msg-name, #msg .msg-date { display: block; }
+  #msg .msg-recip-section { grid-template-columns: auto minmax(0,1fr); }
+  #msg .msg-content { white-space: pre-wrap; border-top: 1px solid #8994a2; margin-top: 12pt; padding-top: 12pt; }
+  #msg .btn { text-align: left; margin-left: 12pt; break-inside: avoid; }
+  #msg .color-text-2 { color: #44576b; }
+}

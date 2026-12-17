@@ -20,7 +20,9 @@ At work, I needed to read a .msg file. Since I use a Mac, I quickly realized tha
   - Works on any device that can open the page.
 
 ### Docker / Podman
-If you already have the static site built into `lib/`, you can serve it with a small nginx container.
+The builder installs locked dependencies with Bun and packages the application and its CSS. Nginx serves only the build output. No local Bun installation is needed.
+
+Open a message and select **Save as PDF**. Choose **Save as PDF** as the print destination. Turn off browser headers and footers for a clean copy. The PDF includes the visible message and attachment names. Open embedded messages individually to print their contents.
 
 Build the image:
 ```bash
@@ -37,8 +39,9 @@ podman run --rm -p 8080:80 msg-viewer:latest
 ```
 
 ### Bun
-The project uses Bun. To build it simply run:
+Use Bun 1.2.22 (the version pinned in Docker). To build it simply run:
 ```
+bun install --frozen-lockfile
 bun ./build.ts
 ```
 The command will put a final HTML in `build` folder.
@@ -46,7 +49,3 @@ The command will put a final HTML in `build` folder.
 ### Support
 If you wish to support, you can buy the original creator a [coffee](https://buymeacoffee.com/markian98f).
 ALL original development credit goes to @markian98f!
-
-Notes:
-- The provided `Dockerfile` serves the contents of the repository `lib/` directory with nginx.
-- If you need the container to also perform the build step inside the image, I can add a multi-stage builder Dockerfile that runs Bun and copies output into nginx (optional).
